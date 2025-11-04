@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Page</title>
+
+  <style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  body, html {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  /* 🎥 Fix: full-screen video, not zoomed */
+  #bg-video {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -1;
+    transform: translate(-50%, -50%);
+    object-fit: contain; /* 👈 this prevents zooming/cropping */
+    background-color: black; /* fills empty space on sides */
+  }
+
+  .login-container {
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    width: 300px;
+    padding: 25px;
+    text-align: center;
+    border-radius: 10px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+  }
+
+  .login-container h2 {
+    margin-bottom: 15px;
+  }
+
+  .login-container input {
+    width: 90%;
+    margin: 10px 0;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    outline: none;
+  }
+
+  .login-container button {
+    width: 100%;
+    padding: 10px;
+    background: #ff0077;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .login-container button:hover {
+    background: #ff3399;
+  }
+
+  #error-msg {
+    margin-top: 10px;
+    color: red;
+  }
+</style>
+</head>
+
+<body>
+
+  <!-- 🎥 Background video -->
+  <video autoplay muted loop playsinline id="bg-video">
+    <!-- 👇 Change "background.mp4" to your actual file name -->
+    <source src="background.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- 🔐 Login Form -->
+  <div class="login-container">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Enter Username" />
+    <input type="password" id="password" placeholder="Enter Password" />
+    <button onclick="login()">Login</button>
+    <p id="error-msg"></p>
+  </div>
+
+  <script>
+    function login() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+      const error = document.getElementById("error-msg");
+
+      if (user === "Najeeb" && pass === "arsha123") {
+        window.location.href = "birthday.html";
+      } else {
+        error.innerText = "Invalid username or password!";
+      }
+    }
+  </script>
+
+</body>
+</html>
